@@ -17,7 +17,7 @@ TMach 系统的 **OCR 识别服务**（原仓库名 `coral-ocr`，分支 `gpus`�
 ## 技术栈
 
 - Python（镜像 `pytorch/pytorch:1.9.0-cuda11.1-cudnn8-runtime`）、Flask 1.1 + Flask-CORS、gunicorn 20（`0.0.0.0:8089`，1 worker，timeout 600）
-- 模型：PSENet 检测（mobilenetv2）+ CRNN 识别（默认 `lite_lstm`，可切 `lite_dense` / `full_lstm`），权重在 `models/*.pth`（约 100 MB，已在 git 中，后续可迁 LFS）
+- 模型：PSENet 检测（mobilenetv2）+ CRNN 识别（默认 `lite_lstm`，可切 `lite_dense` / `full_lstm`），权重在 `models/*.pth`（5 个文件约 98 MB，由 Git LFS 管理）
 - Redis 作为任务队列（可选，`redisMQ/redisbase.py`，经 `REDIS_PASSWORD` / `REDIS_IP` 连接）
 
 ## 目录结构
@@ -51,6 +51,17 @@ docker compose up -d --build
 ```
 
 `requirements.txt` 是历史环境冻结（含 notebook 等开发包，torch 由基础镜像提供），必要时按 PyTorch 1.9 + CUDA 11.1 对齐。
+
+## 大文件（Git LFS）
+
+`models/*.pth` 由 Git LFS 管理（见 `.gitattributes`）。首次使用前安装一次 Git LFS，然后正常克隆即可自动拉取权重：
+
+```bash
+git lfs install        # 每台机器一次
+git clone https://github.com/xiaochuanzheng35-lang/coral-ocr.git
+```
+
+若克隆后 `models/*.pth` 只有一百多字节，说明未安装/未启用 Git LFS，执行 `git lfs install && git lfs pull` 即可恢复；`git lfs ls-files` 可查看 LFS 文件清单。
 
 ## 环境变量（公开仓库，凭据已脱敏）
 
