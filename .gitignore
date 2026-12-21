@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Runtime
+log/
+*.log
+*error.jpg
+*error-raw.png
+
+# Env / IDE / OS
+.env
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
